@@ -276,3 +276,73 @@ blockquote.verse p:last-child { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; } .tabs { display: none; } }
+
+
+/* Base para listas elegantes */
+.elegant-list {
+  list-style: none;
+  max-width: 62ch;
+  margin-top: 1.5rem;
+}
+
+.elegant-list li {
+  position: relative;
+  #font-family: var(--font-serif-body);
+  #font-size: clamp(1rem, 2.1vw, 1.15rem);
+  padding: 0.65rem 0 0.65rem 1.85rem;
+  border-bottom: 1px solid rgba(184, 178, 170, 0.45);
+}
+
+.elegant-list li:last-child {
+  border-bottom: none;
+}
+
+.elegant-list li::before {
+  position: absolute;
+  left: 0.2rem;
+  color: var(--crimson-main);
+}
+
+/* Sub-listas anidadas (base) */
+.elegant-list ul {
+  list-style: none;
+  margin-top: 0.4rem;
+}
+
+.elegant-list ul li {
+  padding: 0.35rem 0 0.35rem 1.6rem;
+  border-bottom: none;
+  # font-size: 0.95em;
+}
+
+.elegant-list ul li::before {
+  color: var(--crimson-dark);
+}
+
+/* Opción 1: Notas musicales */
+.elegant-list--notes li::before {
+  content: "♪";
+  top: 0.6rem;
+  font-size: 1.05em;
+  line-height: 1.5;
+}
+
+.elegant-list--notes ul li::before {
+  content: "♩";
+  top: 0.32rem;
+  font-size: 0.95em;
+}
+
+/* Opción 2: Guiones editoriales (em-dash) */
+.elegant-list--dashes li::before {
+  content: "—";
+  top: 0.62rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.elegant-list--dashes ul li::before {
+  content: "–";
+  top: 0.32rem;
+  font-weight: 400;
+}
